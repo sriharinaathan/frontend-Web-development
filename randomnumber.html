@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+        .image {
+            width: 100%;
+        }
+
+        .bg-container {
+            background-color: #246db6;
+            padding-top: 30px;
+            padding-bottom: 30px;
+        }
+
+        h1 {
+            color: white;
+            font-family: "Roboto";
+            font-size: 30px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .img {
+            width: 50px;
+        }
+
+        .input-box {
+            width: 300px;
+            font-size: 30px;
+            font-family: "Roboto";
+            text-align: center;
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+        }
+
+        .button {
+            width: 170px;
+            margin-top: 20px;
+        }
+
+        .paragraph {
+            color: white;
+            font-size: 28px;
+            font-family: "Roboto";
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <img src="https://d2clawv67efefq.cloudfront.net/ccbp-dynamic-webapps/guess-game-img.png"
+                    class="image">
+
+                <p class="text-center mt-3">
+                    Find out the right number between <strong>1 and 100</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-container text-center">
+        <h1>
+            Guess The Number
+            <img src="https://d2clawv67efefq.cloudfront.net/ccbp-dynamic-webapps/guess-number-img.png"
+                class="img">
+        </h1>
+
+        <input
+            type="text"
+            id="input-value"
+            class="input-box"
+            placeholder="Enter a number">
+
+        <br>
+
+        <button class="btn btn-info button" onclick="check()">
+            Check
+        </button>
+
+        <p id="paragraph" class="paragraph"></p>
+    </div>
+
+    <script>
+        let gameResult = document.getElementById("paragraph");
+        let guessNumber = document.getElementById("input-value");
+
+        let randomNumber = Math.ceil(Math.random() * 100);
+
+        console.log("Random Number:", randomNumber);
+
+        function check() {
+
+            let guess = parseInt(guessNumber.value);
+
+            if (isNaN(guess)) {
+                gameResult.textContent = "Please enter a valid number!";
+            }
+            else if (guess < 1 || guess > 100) {
+                gameResult.textContent = "Enter a number between 1 and 100!";
+            }
+            else if (guess < randomNumber) {
+                gameResult.textContent = "⬆️ Your guess is too low!";
+            }
+            else if (guess > randomNumber) {
+                gameResult.textContent = "⬇️ Your guess is too high!";
+            }
+            else {
+                gameResult.textContent = "🎉 Congratulations! You guessed the correct number!";
+                gameResult.style.color = "yellow";
+            }
+        }
+    </script>
+
+</body>
+</html>
