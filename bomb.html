@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous" />
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js" integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous"></script>
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Bree+Serif&family=Caveat:wght@400;700&family=Lobster&family=Monoton&family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display+SC:ital,wght@0,400;0,700;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Roboto:ital,wght@0,400;0,700;1,400;1,700&family=Source+Sans+Pro:ital,wght@0,400;0,700;1,700&family=Work+Sans:ital,wght@0,400;0,700;1,700&display=swap');
+    .backContainer {
+        background-color: #00bafc;
+        text-align: center;
+        padding: 20px;
+        height: 100vh;
+    }
+    
+    .inputElement {
+        text-align: center;
+        border-radius: 5px;
+        width: 50vw;
+    }
+    
+    .image {
+        width: 25vw;
+        padding-top: 15px;
+    }
+    
+    .paragraph {
+        font-family: "Roboto";
+        font-size: 50px;
+    }
+</style>
+
+<body>
+    <div class="container backContainer">
+        <div class="row">
+            <div class="col-12">
+                <input type="text" class="inputElement" id="inputElement" />
+                <br/>
+                <img src="https://d2clawv67efefq.cloudfront.net/ccbp-dynamic-webapps/time-bomb-img.png" class="image" />
+                <p class="text-white paragraph" id="paragraph">10</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        let paragraph = document.getElementById("paragraph");
+        let inputElement = document.getElementById("inputElement");
+        let counter = 10;
+        let uniqueId = setInterval(function() {
+            console.log(counter);
+            counter = counter - 1;
+            paragraph.textContent = counter;
+            if (counter === 0) {
+                clearInterval(uniqueId);
+                paragraph.textContent = "BOOM";
+            }
+        }, 1000);
+        inputElement.addEventListener("keydown", function() {
+            let bombtext = inputElement.value;
+            if (event.key === "Enter" && bombtext === "Defuse" && counter !== 0) {
+                clearInterval(uniqueId);
+                paragraph.textContent = "You Defused the Boom";
+            }
+        });
+    </script>
+</body>
+
+</html>
