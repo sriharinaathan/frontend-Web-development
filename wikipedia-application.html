@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+        .main-container {
+            font-family: "Roboto";
+        }
+        
+        .wiki-search-header {
+            border: 1px solid #d5cdcd;
+            padding: 30px 20px;
+            margin-bottom: 40px;
+        }
+        
+        .wiki-logo {
+            width: 150px;
+            margin-bottom: 30px;
+        }
+        
+        .search-input {
+            font-size: 18px;
+            border: 1px solid #d5cdcd;
+            border-radius: 3px;
+            padding: 10px;
+        }
+        
+        .search-results {
+            width: 100%;
+            padding-left: 20px;
+        }
+        
+        .result-item {
+            margin-bottom: 20px;
+        }
+        
+        .result-title {
+            font-size: 22px;
+        }
+        
+        .result-url {
+            color: #006621;
+            text-decoration: none;
+        }
+        
+        .link-description {
+            color: #444444;
+            font-size: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <div class="wiki-search-header text-center">
+            <img class="wiki-logo" src="https://d2clawv67efefq.cloudfront.net/ccbp-dynamic-webapps/wiki-logo-img.png">
+
+            <br>
+
+            <input id="searchInput" class="search-input w-100" type="search" placeholder="Type a keyword and press Enter to search">
+        </div>
+
+        <div id="spinner" class="d-none">
+            <div class="d-flex justify-content-center">
+                <div class="spinner-border" role="status">
+                    <span class="sr-only">Loading...</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="searchResults" class="search-results"></div>
+
+    </div>
+
+    <script>
+        let searchResults = document.getElementById("searchResults");
+        let spinnerEl = document.getElementById("spinner");
+        let searchInput = document.getElementById("searchInput");
+
+        function createAndAppendElement(result) {
+
+            let {
+                title,
+                link,
+                description
+            } = result;
+
+            let divElement = document.createElement("div");
+            divElement.classList.add("result-item");
+            searchResults.appendChild(divElement);
+
+            let titleEl = document.createElement("a");
+            titleEl.href = link;
+            titleEl.target = "_blank";
+            titleEl.textContent = title;
+            titleEl.classList.add("result-title");
+            divElement.appendChild(titleEl);
+
+            divElement.appendChild(document.createElement("br"));
+
+            let linkEl = document.createElement("a");
+            linkEl.href = link;
+            linkEl.target = "_blank";
+            linkEl.textContent = link;
+            linkEl.classList.add("result-url");
+            divElement.appendChild(linkEl);
+
+            divElement.appendChild(document.createElement("br"));
+
+            let descriptionEl = document.createElement("p");
+            descriptionEl.textContent = description;
+            descriptionEl.classList.add("link-description");
+            divElement.appendChild(descriptionEl);
+        }
+
+        function displaySearch(search_results) {
+
+            spinnerEl.classList.add("d-none");
+
+            for (let result of search_results) {
+                createAndAppendElement(result);
+            }
+        }
+
+        searchInput.addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+
+                spinnerEl.classList.remove("d-none");
+
+                searchResults.textContent = "";
+
+                let searchValue = searchInput.value;
+
+                let url = "https://apis.ccbp.in/wiki-search?search=" + searchValue;
+
+                fetch(url, {
+                        method: "GET"
+                    })
+                    .then(function(response) {
+                        return response.json();
+                    })
+                    .then(function(jsonData) {
+
+                        let {
+                            search_results
+                        } = jsonData;
+
+                        displaySearch(search_results);
+
+                    });
+            }
+
+        });
+    </script>
+
+</body>
+
+</html>
